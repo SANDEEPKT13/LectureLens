@@ -2,28 +2,30 @@
 from langchain_core.documents import Document
 
 
-def build_document(transcript: list, video_details: dict) -> Document:
+def build_document(transcript: list, video_details: dict) -> list:
     """
-    Convert transcript segments into a LangChain Document.
+    Convert transcript segments into LangChain Documents.
+    Preserve timestamps in metadata.
     """
 
-    # Combine all transcript segments into one text
-    full_text = " ".join(
-        segment["text"] for segment in transcript
-    )
+    documents = []
 
-    # Store video information as metadata
-    metadata = {
-        "video_id": video_details["video_id"],
-        "title": video_details["title"],
-        "channel": video_details["channel"],
-        "url": f"https://www.youtube.com/watch?v={video_details['video_id']}"
-    }
+    for segment in transcript:
 
-    # Create LangChain Document
-    document = Document(
-        page_content=full_text,
-        metadata=metadata
-    )
+        metadata = {
+            "video_id": video_details["video_id"],
+            "title": video_details["title"],
+            "channel": video_details["channel"],
+            "url": f"https://www.youtube.com/watch?v={video_details['video_id']}",
+            "start": segment["start"],
+            "duration": segment["duration"]
+        }
 
-    return document
+        document = Document(
+            page_content=segment["text"],
+            metadata=metadata
+        )
+
+        documents.append(document)
+
+    return documents
