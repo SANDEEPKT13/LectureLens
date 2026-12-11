@@ -111,8 +111,14 @@ def retrieve_overview_documents(
 
 
 
-# I implemented a query-dependent retrieval strategy in my YouTube RAG application. For specific questions, I use similarity-based retrieval from ChromaDB. For broad questions and video summaries, I retrieve representative chunks distributed across the video timeline. This improves contextual coverage and helps the LLM generate more comprehensive summaries."
+# I implemented a query-dependent retrieval strategy in my YouTube RAG application. For specific questions, 
+# I use similarity-based retrieval from ChromaDB. For broad questions and video summaries, I retrieve 
+# representative chunks distributed across the video timeline. This improves contextual coverage and helps 
+# the LLM generate more comprehensive summaries."
 
 # That's a genuinely useful engineering improvement, bro.
 
-# Next, I'd recommend improving your answer-generation prompt so the LLM can turn those 20 chunks into a coherent, well-structured video summary.
+# Next, I'd recommend improving your answer-generation prompt 
+# so the LLM can turn those 20 chunks into a coherent, well-structured video summary.
+
+#  so i am doing a semantic retrevier and also a overview time based stamp retreiver 
